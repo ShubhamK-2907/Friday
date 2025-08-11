@@ -21,6 +21,7 @@ import * as admin from 'firebase-admin';
         }
     },
     ],
+    exports: ['FIREBASE_ADMIN'],
 })
 
 export class FirebaseModule {}

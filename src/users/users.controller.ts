@@ -4,6 +4,7 @@ import { FirebaseAuthGuard } from "../auth/firebase-auth.guard";
 import { GetFirebaseUser } from "../auth/get-user.decorator";
 
 @Controller('users')
+@UseGuards(FirebaseAuthGuard)
 export class UsersController {
     constructor(private readonly usersService: UsersService) {}
 

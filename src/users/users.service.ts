@@ -7,14 +7,15 @@ import { User } from './user.entity';
 export class UsersService {
     constructor(@InjectRepository(User) private readonly userRepo: Repository<User>) {}
 
-    async findOrCreate(firebaseUid: string, email: string, displayName?: string){
+    async findOrCreate(firebaseUid: string, email: string, displayName?: string) {
         let user = await this.userRepo.findOne({ where: { firebaseUid } });
-        if(user){
+        if (!user) {
             user = this.userRepo.create({ firebaseUid, email, displayName });
             await this.userRepo.save(user);
         }
         return user;
     }
+
 
     async findById(id: string) {
         const user = await this.userRepo.findOne({ where: { id } });

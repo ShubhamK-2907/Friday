@@ -4,7 +4,6 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { FirebaseModule } from './firebase/firebase.module';
 import { UsersModule } from './users/users.module';
 import { TasksModule } from './tasks/tasks.module';
-import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -30,7 +29,6 @@ import { AuthModule } from './auth/auth.module';
     FirebaseModule,
 
     // Feature modules
-    AuthModule,
     UsersModule,
     TasksModule,
   ],
